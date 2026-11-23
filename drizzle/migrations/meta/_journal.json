@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795469057156,
+      "tag": "0000_swipe_drop_marketplace",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795469106858,
+      "tag": "0001_secure_marketplace_actions",
+      "breakpoints": true
+    }
+  ]
+}

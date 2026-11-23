@@ -1,23 +1,19 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+import { createFileRoute,Link } from '@tanstack/react-router';
+import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { ArrowUpRight,Clock,MapPin,Search,SlidersHorizontal,Utensils,Plus,ShieldCheck } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { Button } from '@/components/ui/button';
+import { Shell,useStudent } from '@/components/swipe-shell';
+import { OfferCard } from '@/components/offer-card';
+import { locations,campusParts,hoursFor } from '@/lib/marketplace';
+import { pageHead } from '@/lib/head';
+import lunch from '@/assets/campus-lunch.asset.json';
+export const Route=createFileRoute('/')({head:()=>pageHead('Open offers','Buy and sell campus restaurant meals with University of Arkansas students.'),component:Feed});
+function Feed(){
+ const {user}=useStudent();const [filter,setFilter]=useState('All'),[search,setSearch]=useState(''),[location,setLocation]=useState('All locations');
+ const {data:offers=[],isPending,error}=useQuery({queryKey:['offers'],queryFn:async()=>{const {data,error}=await supabase.from('offers').select('*').eq('status','open').gt('ends_at',new Date().toISOString()).order('starts_at').limit(100);if(error)throw error;return data??[];}});
+ const now=new Date(); const day=campusParts(now).day;
+ const visible=offers.filter(o=>(location==='All locations'||o.location===location)&&o.location.toLowerCase().includes(search.toLowerCase())&&(filter!=='Under $6'||o.price_cents<600)&&(filter!=='Next hour'||new Date(o.starts_at).getTime()<=now.getTime()+3600000)&&(filter!=='Tonight'||campusParts(new Date(o.starts_at)).minutes>=960));
+ return <Shell><section className="feed-banner"><img src={lunch.url} alt="Chicken sandwich, fries, and a fresh campus lunch bowl"/><div className="banner-shade"/><div className="banner-copy"><span className="banner-eyebrow"><span/>MADE FOR YOUR CAMPUS</span><h2>A swipe to spare.<br/>A meal to share.</h2><p>Good food, passed forward.</p><Button variant="secondary" asChild><Link to="/sell">Sell a meal<ArrowUpRight/></Link></Button></div><span className="banner-note">A LITTLE COMMUNITY. A GOOD LUNCH.</span></section><div className="feed-layout"><section className="feed-column"><div className="feed-heading"><div><p className="greeting">{user?'Hey, '+(user.user_metadata['display_name']??'student')+' 👋':'Hey, Razorbacks 👋'}</p><h1>Open offers<span className="live-tag"><span/>{offers.length} live</span></h1></div><span className="today-label">ON CAMPUS, TODAY</span></div><div className="filter-row">{['All','Next hour','Tonight','Under $6'].map(f=><Button key={f} variant={filter===f?'default':'outline'} onClick={()=>setFilter(f)}>{f}</Button>)}<span className="filter-end"><SlidersHorizontal size={17}/></span></div><div className="search-row"><div className="search-field"><Search size={18}/><input aria-label="Search dining locations" placeholder="Find your favorite spot" value={search} onChange={e=>setSearch(e.target.value)}/></div><select aria-label="Filter by location" value={location} onChange={e=>setLocation(e.target.value)}><option>All locations</option>{locations.map(l=><option key={l.location}>{l.location}</option>)}</select></div>{error?<div className="empty-state"><h2>Offers couldn’t load</h2><p>Please try again in a moment.</p></div>:isPending?<div className="empty-state"><p>Finding campus meals…</p></div>:visible.length?<div className="offers-grid">{visible.map(o=><OfferCard key={o.id} offer={o}/>)}</div>:<div className="feed-empty"><span className="empty-icon"><Utensils/></span><h2>{offers.length?'No offers match just yet':'Be the first to share a meal'}</h2><p>{offers.length?'Try another time or dining spot.':'The feed is quiet right now. Got a swipe to spare?'}</p><Button asChild variant="outline"><Link to="/sell"><Plus/>Post an offer</Link></Button><span className="empty-caption">FRESH OFFERS WILL APPEAR HERE</span></div>}<section className="locations-section"><div className="section-heading"><h2>Campus swipe spots</h2><span>{locations.length} locations</span></div><div className="location-grid">{locations.filter(l=>l.location.toLowerCase().includes(search.toLowerCase())).map((l,i)=><div className="location-card" key={l.location}><span className={`location-icon tone-${i%3}`}><Utensils size={18}/></span><div><h3>{l.location}</h3><span className={hoursFor(l,day)==='closed'?'closed-hours':'location-hours'}><Clock size={12}/>{hoursFor(l,day)==='closed'?'Closed today':hoursFor(l,day)}</span></div></div>)}</div></section></section><aside className="feed-aside"><div className="aside-heading"><span className="eyebrow">THE SWIPE DROP WAY</span><h2>Small swipe.<br/>Big difference.</h2><p>Someone’s extra swipe could be your next favorite meal.</p></div><div className="aside-step"><span>01</span><div><h3>Find your meal</h3><p>Pick a campus spot and a time that works.</p></div></div><div className="aside-step"><span>02</span><div><h3>Meet on campus</h3><p>A familiar public spot. A fellow student.</p></div></div><div className="aside-step"><span>03</span><div><h3>Enjoy. Confirm. Done.</h3><p>Payment stays held until your handoff.</p></div></div><div className="community-note"><ShieldCheck size={23}/><h3>Good meals. Safe handoffs.</h3><p>Pay through the app only.<br/>Always meet in a public campus spot.</p></div><p className="unofficial">Unofficial student project. Not affiliated with the University of Arkansas.</p></aside></div></Shell>
 }

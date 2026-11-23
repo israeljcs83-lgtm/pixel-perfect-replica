@@ -1,0 +1,164 @@
+[
+  {
+    "location": "1021 Food Hall (9 vendors)",
+    "building": "1021 Food Hall",
+    "swipe_rule": "1 swipe every 30 min",
+    "mon_thu": "6:30am-4:00pm",
+    "fri": "6:30am-4:00pm",
+    "sat": "10:30am-4:00pm",
+    "sun": "10:30am-4:00pm"
+  },
+  {
+    "location": "Grab & Roll - Natural State Market",
+    "building": "Natural State Market",
+    "swipe_rule": "once per meal period up to 3/day",
+    "mon_thu": "7:00am-8:00pm",
+    "fri": "7:00am-8:00pm",
+    "sat": "7:00am-8:00pm",
+    "sun": "7:00am-8:00pm"
+  },
+  {
+    "location": "Grab & Roll - Market at 1021",
+    "building": "1021 Food Hall",
+    "swipe_rule": "once per meal period up to 3/day",
+    "mon_thu": "7:00am-10:00pm",
+    "fri": "7:00am-10:00pm",
+    "sat": "7:00am-10:00pm",
+    "sun": "7:00am-10:00pm"
+  },
+  {
+    "location": "Grab & Roll - Union",
+    "building": "Arkansas Union",
+    "swipe_rule": "once per meal period up to 3/day",
+    "mon_thu": "7:00am-10:00pm",
+    "fri": "7:00am-10:00pm",
+    "sat": "7:00am-10:00pm",
+    "sun": "7:00am-10:00pm"
+  },
+  {
+    "location": "Chick-fil-A",
+    "building": "Arkansas Union",
+    "swipe_rule": "breakfast and dinner only (max 2/day)",
+    "mon_thu": "7:00am-8:30am & 4:30pm-10:30pm",
+    "fri": "7:00am-8:30am & 4:30pm-9:00pm",
+    "sat": "closed",
+    "sun": "closed"
+  },
+  {
+    "location": "Eureka Pizza",
+    "building": "",
+    "swipe_rule": "lunch and dinner only (max 2/day)",
+    "mon_thu": "Mon-Wed 10:30am-10:00pm; Thu 10:30am-12:00am",
+    "fri": "10:30am-12:00am",
+    "sat": "10:30am-12:00am",
+    "sun": "10:30am-10:00pm"
+  },
+  {
+    "location": "The Drove",
+    "building": "",
+    "swipe_rule": "once per meal period",
+    "mon_thu": "10:30am-3:00pm",
+    "fri": "10:30am-3:00pm",
+    "sat": "closed",
+    "sun": "closed"
+  },
+  {
+    "location": "Cabo Mexican Grill",
+    "building": "",
+    "swipe_rule": "once per meal period",
+    "mon_thu": "4:30pm-10:30pm",
+    "fri": "4:30pm-9:00pm",
+    "sat": "closed",
+    "sun": "closed"
+  },
+  {
+    "location": "True Burger",
+    "building": "",
+    "swipe_rule": "once per meal period",
+    "mon_thu": "4:30pm-10:30pm",
+    "fri": "4:30pm-9:00pm",
+    "sat": "closed",
+    "sun": "closed"
+  },
+  {
+    "location": "Paper Lantern",
+    "building": "",
+    "swipe_rule": "once per meal period",
+    "mon_thu": "4:30pm-10:30pm",
+    "fri": "4:30pm-9:00pm",
+    "sat": "closed",
+    "sun": "closed"
+  },
+  {
+    "location": "Rustic Italian",
+    "building": "",
+    "swipe_rule": "once per meal period",
+    "mon_thu": "4:30pm-10:30pm",
+    "fri": "4:30pm-9:00pm",
+    "sat": "closed",
+    "sun": "closed"
+  },
+  {
+    "location": "Slim Chickens",
+    "building": "",
+    "swipe_rule": "once per meal period",
+    "mon_thu": "4:00pm-10:00pm",
+    "fri": "4:00pm-9:00pm",
+    "sat": "4:00pm-9:00pm",
+    "sun": "4:00pm-10:00pm"
+  },
+  {
+    "location": "Cabo Quesadillas",
+    "building": "Founders Hall",
+    "swipe_rule": "once per meal period",
+    "mon_thu": "4:00pm-9:00pm",
+    "fri": "4:00pm-9:00pm",
+    "sat": "4:00pm-9:00pm",
+    "sun": "4:00pm-9:00pm"
+  },
+  {
+    "location": "Pho U",
+    "building": "Founders Hall",
+    "swipe_rule": "once per meal period",
+    "mon_thu": "4:00pm-9:00pm",
+    "fri": "4:00pm-9:00pm",
+    "sat": "4:00pm-9:00pm",
+    "sun": "4:00pm-9:00pm"
+  },
+  {
+    "location": "The Drove Smoothies",
+    "building": "Founders Hall",
+    "swipe_rule": "once per meal period",
+    "mon_thu": "4:00pm-9:00pm",
+    "fri": "4:00pm-9:00pm",
+    "sat": "4:00pm-9:00pm",
+    "sun": "4:00pm-9:00pm"
+  },
+  {
+    "location": "Pig Theory",
+    "building": "",
+    "swipe_rule": "once per meal period",
+    "mon_thu": "4:00pm-9:00pm",
+    "fri": "4:00pm-9:00pm",
+    "sat": "4:00pm-9:00pm",
+    "sun": "4:00pm-9:00pm"
+  },
+  {
+    "location": "Maple Grill",
+    "building": "",
+    "swipe_rule": "once per meal period",
+    "mon_thu": "6:00pm-10:00pm",
+    "fri": "closed",
+    "sat": "closed",
+    "sun": "6:00pm-10:00pm"
+  },
+  {
+    "location": "Natural State Market",
+    "building": "Natural State Market",
+    "swipe_rule": "once per meal period",
+    "mon_thu": "7:00am-8:00pm",
+    "fri": "7:00am-8:00pm",
+    "sat": "7:00am-8:00pm",
+    "sun": "7:00am-8:00pm"
+  }
+]

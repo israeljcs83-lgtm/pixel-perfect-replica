@@ -1,0 +1,20 @@
+import {describe,it,expect} from 'vitest';
+import {priceTotal,MAX_OPEN_OFFERS,CARD_DEADLINE_MINUTES,validSwipeWindow,releaseDecision,locations,meetingSpots} from '@/lib/marketplace';
+const base={sellerCompletedAt:null,buyerCompletedAt:null,buyerFailedAt:null,sellerCancelled:false,heldAt:0};
+describe('Swipe Drop rules',()=>{
+ it('adds exactly a $0.50 buyer fee',()=>expect(priceTotal(600)).toBe(650));
+ it('limits sellers to two open offers',()=>expect(MAX_OPEN_OFFERS).toBe(2));
+ it('allows ten minutes to authorize',()=>expect(CARD_DEADLINE_MINUTES).toBe(10));
+ it('imports all 18 CSV locations',()=>expect(locations).toHaveLength(18));
+ it('limits meeting spots to the three requested places',()=>expect([...meetingSpots]).toEqual(['Union Food Court','Slim Chickens','Outside Starbucks (Arkansas Union)']));
+ it('rejects Chick-fil-A lunch hours',()=>expect(validSwipeWindow('Chick-fil-A',new Date('2026-11-23T12:00:00-06:00'),new Date('2026-11-23T12:45:00-06:00'))).toBe(false));
+ it('allows Chick-fil-A dinner',()=>expect(validSwipeWindow('Chick-fil-A',new Date('2026-11-23T17:00:00-06:00'),new Date('2026-11-23T17:45:00-06:00'))).toBe(true));
+ it('rejects closed Saturday Chick-fil-A',()=>expect(validSwipeWindow('Chick-fil-A',new Date('2026-11-28T17:00:00-06:00'),new Date('2026-11-28T17:45:00-06:00'))).toBe(false));
+ it('allows Eureka Thursday until midnight',()=>expect(validSwipeWindow('Eureka Pizza',new Date('2026-11-26T23:00:00-06:00'),new Date('2026-11-27T00:00:00-06:00'))).toBe(true));
+ it('captures when both complete',()=>expect(releaseDecision({...base,sellerCompletedAt:1,buyerCompletedAt:2},3)).toBe('capture'));
+ it('captures after two hours of buyer silence',()=>{expect(releaseDecision({...base,sellerCompletedAt:100},7200099)).toBe('hold');expect(releaseDecision({...base,sellerCompletedAt:100},7200100)).toBe('capture');});
+ it('cancels when buyer reports failure first',()=>expect(releaseDecision({...base,buyerFailedAt:1},2)).toBe('cancel'));
+ it('cancels seller cannot make it',()=>expect(releaseDecision({...base,sellerCancelled:true},2)).toBe('cancel'));
+ it('freezes disagreement',()=>expect(releaseDecision({...base,buyerFailedAt:1,sellerCompletedAt:2},3)).toBe('freeze'));
+ it('cancels after 24 hours with no confirmation',()=>{expect(releaseDecision(base,86399999)).toBe('hold');expect(releaseDecision(base,86400000)).toBe('cancel');});
+});

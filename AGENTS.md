@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep shared marketplace rules in a client-safe module and enforce offer validation in authenticated server functions; this gives forms and tests the same domain contract.
+- Use database functions for atomic claim requests and computed administrator metrics; this avoids claim races and truncated aggregate statistics.
+- Use one root authentication subscriber and the managed protected-route layout; this keeps session state consistent across all screens.
+- Do not simulate payment success or seller payout readiness; block money-moving actions until a supported marketplace payment integration is enabled.

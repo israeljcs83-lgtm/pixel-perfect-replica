@@ -14,12 +14,31 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_settings: {
+        Row: {
+          id: boolean
+          payments_mode: string
+          updated_at: string
+        }
+        Insert: {
+          id?: boolean
+          payments_mode?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: boolean
+          payments_mode?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       claims: {
         Row: {
           accepted_at: string | null
           buyer_completed_at: string | null
           buyer_failed_at: string | null
           buyer_id: string
+          cancelled_at: string | null
           completed_at: string | null
           held_at: string | null
           id: string
@@ -28,6 +47,7 @@ export type Database = {
           payment_intent_id: string | null
           requested_at: string
           seller_completed_at: string | null
+          seller_failed_at: string | null
           status: string
         }
         Insert: {
@@ -35,6 +55,7 @@ export type Database = {
           buyer_completed_at?: string | null
           buyer_failed_at?: string | null
           buyer_id: string
+          cancelled_at?: string | null
           completed_at?: string | null
           held_at?: string | null
           id?: string
@@ -43,6 +64,7 @@ export type Database = {
           payment_intent_id?: string | null
           requested_at?: string
           seller_completed_at?: string | null
+          seller_failed_at?: string | null
           status?: string
         }
         Update: {
@@ -50,6 +72,7 @@ export type Database = {
           buyer_completed_at?: string | null
           buyer_failed_at?: string | null
           buyer_id?: string
+          cancelled_at?: string | null
           completed_at?: string | null
           held_at?: string | null
           id?: string
@@ -58,6 +81,7 @@ export type Database = {
           payment_intent_id?: string | null
           requested_at?: string
           seller_completed_at?: string | null
+          seller_failed_at?: string | null
           status?: string
         }
         Relationships: [
@@ -121,14 +145,17 @@ export type Database = {
         Row: {
           display_name: string
           id: string
+          phone: string | null
         }
         Insert: {
           display_name: string
           id: string
+          phone?: string | null
         }
         Update: {
           display_name?: string
           id?: string
+          phone?: string | null
         }
         Relationships: []
       }
@@ -153,6 +180,7 @@ export type Database = {
       status_history: {
         Row: {
           changed_at: string
+          changed_by: string | null
           claim_id: string | null
           id: number
           offer_id: string
@@ -160,6 +188,7 @@ export type Database = {
         }
         Insert: {
           changed_at?: string
+          changed_by?: string | null
           claim_id?: string | null
           id?: never
           offer_id: string
@@ -167,6 +196,7 @@ export type Database = {
         }
         Update: {
           changed_at?: string
+          changed_by?: string | null
           claim_id?: string | null
           id?: never
           offer_id?: string
@@ -209,14 +239,34 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_claim: { Args: { _claim: string }; Returns: undefined }
       admin_metrics: { Args: never; Returns: Json }
+      admin_resolve_claim: {
+        Args: { _claim: string; _outcome: string }
+        Returns: undefined
+      }
+      confirm_handoff: {
+        Args: { _claim: string; _happened: boolean }
+        Returns: string
+      }
       decline_claim: { Args: { _claim: string }; Returns: undefined }
+      handoff_contacts: {
+        Args: { _claim: string }
+        Returns: {
+          first_name: string
+          party: string
+          phone: string
+        }[]
+      }
       is_admin: { Args: never; Returns: boolean }
+      is_claim_party: { Args: { _claim: string }; Returns: boolean }
       is_offer_buyer: { Args: { _offer: string }; Returns: boolean }
+      payments_mode: { Args: never; Returns: string }
       request_claim: {
         Args: { _note: string; _offer: string }
         Returns: string
       }
+      seller_cancel_claim: { Args: { _claim: string }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never

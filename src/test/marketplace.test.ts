@@ -18,3 +18,13 @@ describe('Swipe Drop rules',()=>{
  it('freezes disagreement',()=>expect(releaseDecision({...base,buyerFailedAt:1,sellerCompletedAt:2},3)).toBe('freeze'));
  it('cancels after 24 hours with no confirmation',()=>{expect(releaseDecision(base,86399999)).toBe('hold');expect(releaseDecision(base,86400000)).toBe('cancel');});
 });
+import {PAYMENTS_MODE,isPaymentsMode,PILOT_NOTICE,safetyCopyFor,validPhone,priceToPay} from '@/lib/marketplace';
+describe('Payments mode',()=>{
+ it('falls back to the pilot when the setting cannot be read',()=>expect(PAYMENTS_MODE).toBe('pay_at_handoff'));
+ it('recognises only known modes',()=>{expect(isPaymentsMode('pay_at_handoff')).toBe(true);expect(isPaymentsMode('stripe')).toBe(true);expect(isPaymentsMode('free')).toBe(false);expect(isPaymentsMode(null)).toBe(false);});
+ it('tells users the buyer pays at the handoff in pilot mode',()=>{expect(PILOT_NOTICE).toBe('Pilot mode: buyer pays the seller at the handoff.');expect(safetyCopyFor('pay_at_handoff')).toContain(PILOT_NOTICE);expect(safetyCopyFor('pay_at_handoff')).not.toContain('Pay through the app');});
+ it('keeps in-app payment copy for stripe mode',()=>{expect(safetyCopyFor('stripe')).toContain('Pay through the app only');expect(safetyCopyFor('stripe')).not.toContain(PILOT_NOTICE);});
+ it('charges no service fee in pilot mode, the fee in stripe mode',()=>{expect(priceToPay(600,'pay_at_handoff')).toBe(600);expect(priceToPay(600,'stripe')).toBe(650);});
+ it('accepts common phone formats',()=>{for(const p of ['479-555-0123','(479) 555-0123','+1 479 555 0123','4795550123'])expect(validPhone(p)).toBe(true);});
+ it('rejects junk phone numbers',()=>{for(const p of ['','123','call me','479-555-0123 ext 9999999999'])expect(validPhone(p)).toBe(false);});
+});
